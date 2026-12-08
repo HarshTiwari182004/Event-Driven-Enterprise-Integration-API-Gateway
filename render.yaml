@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: gatewayshield
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 4000
+      - key: QUEUE_DRIVER
+        value: auto
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LOG_LEVEL
+        value: info
+      # Optional: paste a free Upstash Redis URL (rediss://...) in the Render dashboard for BullMQ persistence
+      - key: REDIS_URL
+        sync: false
